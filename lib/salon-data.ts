@@ -1,0 +1,143 @@
+// Salon configuration — edit here first when phone/address/hours change.
+export const salon = {
+  name: "Pink Dream Spa & Nails",
+  phoneDisplay: "903-521-2801",
+  phoneHref: "tel:+19035212801",
+  tagline: "Soft. Clean. Pretty.",
+  address: "4601 S Broadway Ave Ste A04A, Tyler, TX 75703",
+  addressLine1: "4601 S Broadway Ave Ste A04A",
+  addressLine2: "Tyler, TX 75703",
+  hours: "Mon–Sat: 9:00 AM–8:00 PM • Sunday: 11:00 AM–6:00 PM",
+  googleDirections:
+    "https://www.google.com/maps/dir/?api=1&destination=4601%20S%20Broadway%20Ave%20Ste%20A04A%2C%20Tyler%2C%20TX%2075703",
+  googleMapEmbed:
+    "https://www.google.com/maps?q=4601%20S%20Broadway%20Ave%20Ste%20A04A%2C%20Tyler%2C%20TX%2075703&output=embed",
+}
+
+export type Service = {
+  name: string
+  price: string
+  description?: string
+  popular?: boolean
+}
+
+export type ServiceCategory = {
+  id: string
+  label: string
+  blurb: string
+  items: Service[]
+}
+
+// These are starter prices from the v0 draft. Replace with the real Pink Dream menu when ready.
+export const serviceCategories: ServiceCategory[] = [
+  {
+    id: "pedicures",
+    label: "Pedicures",
+    blurb: "Foot care, polish, massage, and spa add-ons.",
+    items: [
+      { name: "Classic Pedicure", price: "$30", description: "Clean-up, shaping, light care, and polish." },
+      { name: "Pink Dream Spa Pedicure", price: "$50", description: "Scrub, mask, hot towel, and a relaxing finish.", popular: true },
+      { name: "Deluxe Paraffin Pedicure", price: "$60", description: "Extra massage time with warm paraffin care." },
+      { name: "Gel Pedicure", price: "$45", description: "A glossy gel finish made to last." },
+    ],
+  },
+  {
+    id: "manicures",
+    label: "Manicures",
+    blurb: "Simple, clean, polished hands for everyday or events.",
+    items: [
+      { name: "Classic Manicure", price: "$20", description: "Shape, cuticle care, massage, and polish." },
+      { name: "Gel Manicure", price: "$35", description: "High-shine gel color.", popular: true },
+      { name: "Spa Manicure", price: "$30", description: "A softer manicure with extra care." },
+      { name: "Polish Change", price: "$12" },
+    ],
+  },
+  {
+    id: "acrylic",
+    label: "Acrylic Nails",
+    blurb: "Length, shape, color, and designs customized for you.",
+    items: [
+      { name: "Full Set Acrylic", price: "$40", popular: true },
+      { name: "Acrylic Fill", price: "$30" },
+      { name: "Pink & White Full Set", price: "$55" },
+      { name: "Ombre Full Set", price: "$60" },
+    ],
+  },
+  {
+    id: "dip",
+    label: "Dip Powder",
+    blurb: "Lightweight color with a durable finish.",
+    items: [
+      { name: "Dip Powder Full Set", price: "$45", popular: true },
+      { name: "Dip with Tips", price: "$50" },
+      { name: "Dip Ombre", price: "$55" },
+      { name: "Dip Removal", price: "$10" },
+    ],
+  },
+  {
+    id: "gelx",
+    label: "Gel-X / Builder",
+    blurb: "Modern extensions and overlays with a natural feel.",
+    items: [
+      { name: "Gel-X Full Set", price: "$55", popular: true },
+      { name: "Builder Gel Overlay", price: "$45" },
+      { name: "Gel-X Fill", price: "$40" },
+      { name: "Gel-X Removal", price: "$15" },
+    ],
+  },
+  {
+    id: "addons",
+    label: "Add-ons",
+    blurb: "Small upgrades that make the set feel personal.",
+    items: [
+      { name: "Nail Art", price: "$5+" },
+      { name: "Chrome / Cat Eye", price: "$10" },
+      { name: "French Tip", price: "$10" },
+      { name: "Rhinestones", price: "$8+" },
+    ],
+  },
+  {
+    id: "kids",
+    label: "Kids Services",
+    blurb: "Simple, sweet services for kids 10 and under.",
+    items: [
+      { name: "Kids Manicure", price: "$15" },
+      { name: "Kids Pedicure", price: "$20", popular: true },
+      { name: "Kids Mani + Pedi", price: "$30" },
+      { name: "Polish Change", price: "$8" },
+    ],
+  },
+  {
+    id: "waxing",
+    label: "Waxing",
+    blurb: "Quick beauty maintenance with a clean finish.",
+    items: [
+      { name: "Eyebrow Wax", price: "$12", popular: true },
+      { name: "Lip or Chin", price: "$8" },
+      { name: "Full Face", price: "$35" },
+      { name: "Underarm", price: "$20" },
+    ],
+  },
+  {
+    id: "lashes",
+    label: "Eyelash Extensions",
+    blurb: "Soft, pretty lashes for everyday confidence.",
+    items: [
+      { name: "Classic Full Set", price: "$80", popular: true },
+      { name: "Hybrid Full Set", price: "$100" },
+      { name: "Volume Full Set", price: "$120" },
+      { name: "Lash Fill", price: "$45+" },
+    ],
+  },
+  {
+    id: "facials",
+    label: "Facials",
+    blurb: "A fresh reset for your skin.",
+    items: [
+      { name: "Express Facial", price: "$40" },
+      { name: "Signature Glow Facial", price: "$65", popular: true },
+      { name: "Hydrating Facial", price: "$70" },
+      { name: "Anti-Aging Facial", price: "$85" },
+    ],
+  },
+]
