@@ -35,11 +35,32 @@ export const serviceCategories: ServiceCategory[] = [
     label: "Pedicures",
     blurb: "Foot care, polish, massage, and spa add-ons.",
     items: [
-      { name: "Classic Pedicure", price: "$30", description: "Clean-up, shaping, light care, and polish." },
-      { name: "Pink Dream Spa Pedicure", price: "$50", description: "Scrub, mask, hot towel, and a relaxing finish.", popular: true },
-      { name: "Deluxe Paraffin Pedicure", price: "$60", description: "Extra massage time with warm paraffin care." },
-      { name: "Gel Pedicure", price: "$45", description: "A glossy gel finish made to last." },
-    ],
+  {
+    name: "Spa Pedicure",
+    price: "$35",
+    description: "Nail cutting, shaping & filing, lemon scrub, massage oil, cuticle grooming & trimming, foot cleaning & heel pumice, and a light massage.",
+  },
+  {
+    name: "Deluxe Pedicure",
+    price: "$45",
+    description: "Pure sugar scrub, moisturizing mint mud mask, hot towel wrap, hot stone, callus removal, and massage.",
+  },
+  {
+    name: "Premier Pedicure",
+    price: "$55",
+    description: "Sea salt soak, luxurious sugar scrub exfoliation, organic cream & mud masque, massage butter, hot stone, hot towel wrap, longer massage, and callus removal.",
+  },
+  {
+    name: "Organic Deluxe Pedicure",
+    price: "$65",
+    description: "Therapeutic clay masque, hot stone, hot towel wrap, longer massage, callus removal, pure organic scrub, and paraffin wax.",
+  },
+  {
+    name: "Luxury Pedicure",
+    price: "$75",
+    description: "CBD detox volcano crystals, CBD exfoliating sugar scrub, CBD collagen cream mask, CBD collagen massage lotion, disposable spa liner set, paraffin wax, hot towel wrap, longer massage, and callus removal.",
+  },
+],
   },
   {
     id: "manicures",
