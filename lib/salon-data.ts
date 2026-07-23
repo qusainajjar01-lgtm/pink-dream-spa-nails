@@ -52,7 +52,7 @@ export const serviceCategories: ServiceCategory[] = [
     description: "Sea salt soak, luxurious sugar scrub exfoliation, organic cream & mud masque, massage butter, hot stone, hot towel wrap, longer massage, and callus removal.",
   },
   {
-    name: "Organic Deluxe Pedicure",
+    name: "Pink Dream Signature",
     price: "$65",
     description: "Therapeutic clay masque, hot stone, hot towel wrap, longer massage, callus removal, pure organic scrub, and paraffin wax.",
   },
