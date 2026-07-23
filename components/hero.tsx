@@ -106,18 +106,18 @@ export function Hero() {
         </div>
 
         <Reveal delay={250} className="relative">
-          <div className="relative mx-auto max-w-md lg:max-w-none">
+          <div className="relative mx-auto max-w-sm lg:max-w-[85%]">
             <div className="pointer-events-none absolute -inset-5 -z-10 rounded-[3rem] border border-primary/15 animate-spin-slow" />
             <div className="pointer-events-none absolute -right-6 -top-6 size-24 rounded-full border border-rosegold/30 animate-float-soft" />
 
-            <div className="group overflow-hidden rounded-[2.75rem] border border-white/70 glow-rose">
+            <div className="group overflow-hidden rounded-[2.75rem] border border-white/70 bg-blush/20 p-3 shadow-[0_28px_60px_-20px_rgba(200,90,135,0.45)] glow-rose">
               <Image
-                src="/images/hero-nails.png"
+                src="/images/hero-nails-pink.jpeg"
                 alt="Pink Dream Spa & Nails manicure preview"
-                width={720}
-                height={860}
+                width={736}
+                height={1104}
                 priority
-                className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.035]"
+                className="aspect-[3/4] w-full rounded-[2rem] object-contain transition-transform duration-[1200ms] group-hover:scale-[1.035]"
               />
             </div>
 
