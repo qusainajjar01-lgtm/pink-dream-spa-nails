@@ -8,6 +8,11 @@ const photos = [
   { src: "/images/gallery-6.png", alt: "Green French acrylic set", span: "" },
   { src: "/images/gallery-4.png", alt: "Blue and white acrylic design", span: "sm:row-span-2" },
   { src: "/images/gallery-5.png", alt: "Black and red crystal nails", span: "sm:col-span-2" },
+  {
+    src: "/images/gallery-7.jpg",
+    alt: "Before and after lash extensions",
+    span: "sm:col-span-2 sm:row-span-2",
+  },
 ]
 
 export function Gallery() {
