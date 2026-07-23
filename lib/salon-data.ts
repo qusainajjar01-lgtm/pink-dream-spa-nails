@@ -19,6 +19,7 @@ export type Service = {
   price: string
   description?: string
   popular?: boolean
+  group?: string
 }
 
 export type ServiceCategory = {
@@ -144,10 +145,12 @@ export const serviceCategories: ServiceCategory[] = [
     label: "Eyelash Extensions",
     blurb: "Soft, pretty lashes for everyday confidence.",
     items: [
-      { name: "Classic Full Set", price: "$80", popular: true },
-      { name: "Hybrid Full Set", price: "$100" },
-      { name: "Volume Full Set", price: "$120" },
-      { name: "Lash Fill", price: "$45+" },
+      { name: "Classic", price: "$75", group: "Cluster Eyelash Extensions" },
+      { name: "Hybrid", price: "$85", group: "Cluster Eyelash Extensions" },
+      { name: "Volume", price: "$125", group: "Cluster Eyelash Extensions" },
+      { name: "Classic", price: "$125", group: "Individual Eyelash Extensions" },
+      { name: "Hybrid", price: "$150", group: "Individual Eyelash Extensions" },
+      { name: "Volume", price: "$175", group: "Individual Eyelash Extensions" },
     ],
   },
   {
