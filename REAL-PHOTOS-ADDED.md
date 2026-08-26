@@ -18,7 +18,7 @@ This version replaces the v0/AI-style website photos with cropped images for the
 ## Business details included
 - Address: 4601 S Broadway Ave Ste A04A, Tyler, TX 75703
 - Hours: Mon–Sat 9:00 AM–8:00 PM, Sunday 11:00 AM–6:00 PM
-- Phone: 903-521-2801
+- Phone: 430-435-7515
 - Google Maps embed and Directions button
 
 ## Photo note

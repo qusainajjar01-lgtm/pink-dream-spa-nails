@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Pink Dream Spa & Nails | Nail Salon in Tyler, TX',
   description:
-    'Pink Dream Spa & Nails in Tyler, TX offers nails, pedicures, waxing, lashes, facials, and beauty services. Visit 4601 S Broadway Ave Ste A04A or call 903-521-2801.',
+    'Pink Dream Spa & Nails in Tyler, TX offers nails, pedicures, waxing, lashes, facials, and beauty services. Visit 4601 S Broadway Ave Ste A04A or call 430-435-7515.',
 }
 
 export const viewport: Viewport = {
