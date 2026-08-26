@@ -1,8 +1,8 @@
 // Salon configuration — edit here first when phone/address/hours change.
 export const salon = {
   name: "Pink Dream Spa & Nails",
-  phoneDisplay: "903-521-2801",
-  phoneHref: "tel:+19035212801",
+  phoneDisplay: "430-435-7515",
+  phoneHref: "tel:+14304357515",
   tagline: "Soft. Clean. Pretty.",
   address: "4601 S Broadway Ave Ste A04A, Tyler, TX 75703",
   addressLine1: "4601 S Broadway Ave Ste A04A",
@@ -19,7 +19,6 @@ export type Service = {
   price: string
   description?: string
   popular?: boolean
-  group?: string
 }
 
 export type ServiceCategory = {
@@ -52,7 +51,7 @@ export const serviceCategories: ServiceCategory[] = [
     description: "Sea salt soak, luxurious sugar scrub exfoliation, organic cream & mud masque, massage butter, hot stone, hot towel wrap, longer massage, and callus removal.",
   },
   {
-    name: "Pink Dream Signature",
+    name: "Organic Deluxe Pedicure",
     price: "$65",
     description: "Therapeutic clay masque, hot stone, hot towel wrap, longer massage, callus removal, pure organic scrub, and paraffin wax.",
   },
@@ -145,12 +144,10 @@ export const serviceCategories: ServiceCategory[] = [
     label: "Eyelash Extensions",
     blurb: "Soft, pretty lashes for everyday confidence.",
     items: [
-      { name: "Classic", price: "$75", group: "Cluster Eyelash Extensions" },
-      { name: "Hybrid", price: "$85", group: "Cluster Eyelash Extensions" },
-      { name: "Volume", price: "$125", group: "Cluster Eyelash Extensions" },
-      { name: "Classic", price: "$125", group: "Individual Eyelash Extensions" },
-      { name: "Hybrid", price: "$150", group: "Individual Eyelash Extensions" },
-      { name: "Volume", price: "$175", group: "Individual Eyelash Extensions" },
+      { name: "Classic Full Set", price: "$80", popular: true },
+      { name: "Hybrid Full Set", price: "$100" },
+      { name: "Volume Full Set", price: "$120" },
+      { name: "Lash Fill", price: "$45+" },
     ],
   },
   {
