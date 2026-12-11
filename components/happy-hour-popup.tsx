@@ -3,27 +3,12 @@
 import { useEffect, useState } from "react"
 import { Gift, Phone, X } from "lucide-react"
 
-const STORAGE_KEY = "pinkdream_christmas_offer_dismissed_at"
-const ONE_DAY_MS = 24 * 60 * 60 * 1000
-
 export function HappyHourPopup() {
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // Show the Christmas offer again after the 24-hour dismissal cooldown.
-    let shouldShow = true
-    try {
-      const last = localStorage.getItem(STORAGE_KEY)
-      if (last && Date.now() - Number.parseInt(last, 10) < ONE_DAY_MS) {
-        shouldShow = false
-      }
-    } catch {
-      // localStorage unavailable — fall back to showing once this session.
-    }
-
-    if (!shouldShow) return
-
+    // Show the offer on every full page load. Dismissal only closes this view.
     const timer = setTimeout(() => {
       setOpen(true)
       requestAnimationFrame(() => setMounted(true))
@@ -34,11 +19,6 @@ export function HappyHourPopup() {
 
   function dismiss() {
     setMounted(false)
-    try {
-      localStorage.setItem(STORAGE_KEY, String(Date.now()))
-    } catch {
-      // Ignore write failures.
-    }
     // Let the exit transition play before unmounting.
     setTimeout(() => setOpen(false), 300)
   }
