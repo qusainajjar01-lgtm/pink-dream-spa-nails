@@ -1,26 +1,27 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Gift, Phone, X } from "lucide-react"
+import { Phone, X } from "lucide-react"
+import { salon } from "@/lib/salon-data"
 
 export function HappyHourPopup() {
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // Show the offer on every full page load. Dismissal only closes this view.
-    const timer = setTimeout(() => {
+    // The promotion rotator selects this offer for the current page load.
+    const timer = window.setTimeout(() => {
       setOpen(true)
-      requestAnimationFrame(() => setMounted(true))
+      window.requestAnimationFrame(() => setMounted(true))
     }, 1500)
 
-    return () => clearTimeout(timer)
+    return () => window.clearTimeout(timer)
   }, [])
 
   function dismiss() {
     setMounted(false)
-    // Let the exit transition play before unmounting.
-    setTimeout(() => setOpen(false), 300)
+    // Dismissal lasts only for this page view. A reload can show another offer.
+    window.setTimeout(() => setOpen(false), 300)
   }
 
   if (!open) return null
@@ -29,10 +30,9 @@ export function HappyHourPopup() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="christmas-offer-title"
+      aria-labelledby="happy-hour-title"
       className="fixed inset-0 z-[100] flex items-center justify-center p-5"
     >
-      {/* Backdrop */}
       <button
         type="button"
         aria-label="Close promotion"
@@ -42,19 +42,16 @@ export function HappyHourPopup() {
         }`}
       />
 
-      {/* Promotion card */}
       <div
-        className={`relative w-full max-w-sm overflow-hidden rounded-[2rem] bg-card text-center shadow-[0_40px_120px_-30px_rgba(200,90,135,0.45)] ring-1 ring-primary/15 transition-all duration-300 ${
+        className={`relative w-full max-w-sm overflow-hidden rounded-[2rem] bg-card text-center shadow-[0_40px_120px_-30px_rgba(200,90,135,0.7)] ring-1 ring-primary/15 transition-all duration-300 ${
           mounted ? "translate-y-0 scale-100 opacity-100" : "translate-y-4 scale-95 opacity-0"
         }`}
       >
-        {/* Soft pink background accents */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute -left-14 -top-16 size-52 rounded-full bg-blush/40 blur-3xl" />
-          <div className="absolute -bottom-16 -right-12 size-52 rounded-full bg-primary/10 blur-3xl" />
+          <div className="absolute -bottom-16 -right-12 size-52 rounded-full bg-rosegold/35 blur-3xl" />
         </div>
 
-        {/* Close button */}
         <button
           type="button"
           onClick={dismiss}
@@ -64,49 +61,42 @@ export function HappyHourPopup() {
           <X className="size-4" />
         </button>
 
-        <div className="relative px-7 py-10 sm:px-8">
-          <div className="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-blush/60 text-primary">
-            <Gift className="size-6" aria-hidden="true" />
-          </div>
-
-          <p className="eyebrow center justify-center text-primary">
-            A Little Holiday Magic
-          </p>
+        <div className="relative px-8 py-10">
+          <p className="eyebrow center justify-center text-primary">Limited Time</p>
 
           <h2
-            id="christmas-offer-title"
-            className="mt-3 font-serif text-4xl font-medium tracking-[-0.02em] text-foreground"
+            id="happy-hour-title"
+            className="mt-4 font-serif text-4xl font-medium tracking-[-0.02em] text-foreground"
           >
-            Christmas Special
+            Happy Hour
           </h2>
 
           <div className="mt-6 flex flex-col items-center">
-            <span className="font-serif text-6xl font-semibold leading-none text-primary">
-              $60
-            </span>
-            <span className="mt-3 max-w-[15rem] text-sm font-semibold uppercase leading-relaxed tracking-[0.16em] text-foreground">
-              Basic Acrylic Set + Pedicure
+            <span className="font-serif text-6xl font-semibold leading-none gold-text">$5 OFF</span>
+            <span className="mt-2 text-lg font-semibold uppercase tracking-[0.28em] text-primary">
+              Pedicures
             </span>
           </div>
 
           <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-primary/45 to-transparent" />
 
-          <p className="mx-auto mt-5 max-w-xs text-pretty text-sm leading-relaxed text-muted-foreground">
-            Get holiday-ready with this festive nail combo, all for one sweet price.
-          </p>
+          <div className="mt-5 space-y-1">
+            <p className="text-base font-semibold text-foreground">Until 3:00 PM</p>
+            <p className="text-sm text-muted-foreground">Sunday&ndash;Thursday</p>
+          </div>
 
-          <p className="mt-3 font-serif text-lg italic text-primary">
-            Treat yourself this season.
+          <p className="mt-5 text-pretty text-base italic text-muted-foreground">
+            Relax. Refresh. Save. <span className="not-italic">&#128151;</span>
           </p>
 
           <div className="mt-8 flex flex-col gap-3">
             <a
-              href="tel:+14304357515"
+              href={salon.phoneHref}
               onClick={dismiss}
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_18px_45px_-12px_rgba(200,90,135,0.45)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_24px_55px_-12px_rgba(200,90,135,0.55)]"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_18px_45px_-12px_rgba(200,90,135,0.7)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_24px_55px_-12px_rgba(200,90,135,0.8)]"
             >
               <Phone className="size-5 transition-transform duration-300 group-hover:-rotate-12" />
-              Call to Book
+              Call Now · {salon.phoneDisplay}
             </a>
             <button
               type="button"

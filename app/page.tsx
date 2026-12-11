@@ -9,7 +9,7 @@ import { CallToAction } from "@/components/call-to-action"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 import { MobileCallBar } from "@/components/mobile-call-bar"
-import { HappyHourPopup } from "@/components/happy-hour-popup"
+import { PromotionPopupRotator } from "@/components/promotion-popup-rotator"
 
 export default function Page() {
   return (
@@ -26,7 +26,7 @@ export default function Page() {
       <Footer />
       <div className="h-24 lg:hidden" aria-hidden="true" />
       <MobileCallBar />
-      <HappyHourPopup />
+      <PromotionPopupRotator />
     </main>
   )
 }
